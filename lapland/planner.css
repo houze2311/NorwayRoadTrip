@@ -21,3 +21,11 @@ select{appearance:none;display:block;width:100%;margin-top:7px;padding:15px 40px
 @media(min-width:951px){#gallery .place:first-child{grid-column:span 2}#gallery .place:nth-child(-n+2) button{aspect-ratio:auto;height:clamp(255px,27vw,400px)}}
 @media(max-width:950px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.links{gap:16px}}
 @media(max-width:630px){#gallery,#directory{grid-template-columns:1fr}#gallery{gap:22px}}
+.choices .tour{grid-column:1/-1}.tabs>b{padding:7px 15px;font-size:15px}
+#trails{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:22px;margin-top:30px}
+#hikes>p{max-width:780px;margin-top:18px}
+#trails article{background:#fff;border-radius:20px;overflow:hidden;border:1px solid #dfe7df}
+#trails .place button{border-radius:0;aspect-ratio:1.75}#trails .place a{padding:0 16px}
+.trail-info{padding:18px 20px 24px}.trail-info strong{color:#246154;font-size:14px}.trail-info h3{line-height:1.15;font-size:23px}
+.trail-info dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;padding-block:14px;border-block:1px solid #d9e3dd}
+.trail-info dd{margin:0;font-weight:600;text-align:right}.trail-info dt{color:#506563}
