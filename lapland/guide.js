@@ -66,15 +66,102 @@ const resources={
 }
 function link(text,url){return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+text+'</a>'}
 const photoURL=k=>'photos/'+k+'.jpg'
+const albums={
+ sunset:['isles','10103822','10103824'],iswalk:['9261960','som','10103825'],
+ isles:['10103822','10103824','som','sunset'],kva:['10103825','9261983','9261993','iswalk'],
+ marble:['marble1','marble2','marble3'],torghatten:['torghatten6','torghatten8','torghatten9'],
+ sisters:['sisters4','sisters3','sisters1','peak'],peak:['sisters6','sisters2','sisters3','sisters'],
+ troll:['troll12','troll13'],jokk:['jokk3','jokk0'],aktse:['8087222','8087223','delta'],
+ delta:['8087222','sarek','aktse'],sarek:['delta','8311110','8087222'],
+ arj:['arj1','arj2'],saltdal:['saltdal2','saltdal9','saltdal5'],hamaroy:['hamaroy2','hamaroy3'],
+ stetind:['4140740','3068636'],narv2:['narv22','narv26','narv29'],
+ lake:['lake7','lyngen8'],cape:['pdf13','lyngen8','lyngen'],lyngen:['lyngen7','lyngen8','cape'],
+ saana:['saana0','saana2','saana4']
+}
+// Additional frames inherit the official page and credit unless overridden.
+const frames={
+ 10103822:['Прогулка вдоль берега Соммарёя','kva'],
+ 10103824:['Горы по дороге на Соммарёй','kva'],
+ 10103825:['Смотровая площадка на Квалёе','kva'],
+ som:['На тропе в окрестностях Соммарёя','sunset'],
+ 9261960:['Осень в горах у Тромсё','fjord'],
+ 9261983:['Фьорды в окрестностях Тромсё','fjord'],
+ 9261993:['Каменистый берег у Тромсё','fjord'],
+ marble1:['Мраморное русло Гломоги','marble'],
+ marble2:['Каменные чаши с высоты','marble'],
+ marble3:['Гладкие стенки мраморной чаши','marble','Visit Helgeland'],
+ torghatten6:['Ступени на тропе к тоннелю','torghatten'],
+ torghatten8:['Острова в просвете скалы','torghatten'],
+ torghatten9:['Вид с вершины Торгхаттена · отдельный подъём','torghatten'],
+ sisters1:['Закат с хребта','sisters','Thomas Schei · Visit Helgeland'],
+ sisters2:['Заснеженные склоны Семи сестёр','sisters','Thea Markussen · Visit Helgeland'],
+ sisters3:['Острова Хельгеланда с высоты','sisters','Thea Markussen · Visit Helgeland'],
+ sisters4:['Берег у подножия массива','sisters','Thea Markussen · Visit Helgeland'],
+ sisters6:['Каменистая тропа на хребте','sisters','Thea Markussen · Visit Helgeland'],
+ troll12:['Тропа к пещерам','troll'],troll13:['Ручей на подходе к Троллькирке','troll'],
+ jokk3:['Деталь саамского костюма','jokk'],jokk0:['Падьеланта · горы на западе коммуны Йокмокк','jokk'],
+ 8087222:['Вид из Актсе в сторону Сарека','aktse'],8087223:['Кухня в домике STF Aktse','aktse'],
+ 8311110:['Зимний пейзаж в районе Актсе','aktse'],
+ arj1:['Арьеплуг и озёра с высоты','arj'],arj2:['Музей серебра у воды','tour','Arjeplogs kommun'],
+ saltdal2:['Деревянные дома Салтдала','saltdal','Karoline O. A. Pettersen · Visit Bodø'],
+ saltdal5:['Выставка в Салтдале','saltdal','Karoline O. A. Pettersen · Visit Bodø'],
+ saltdal9:['Лодки на берегу Салтдала','saltdal','Goran Milovanovic · Visit Bodø'],
+ hamaroy2:['Веломаршрут по региону Стейген и Хамарёй','hamaroy','Kontrafei Media · Visit Bodø'],
+ hamaroy3:['Дорожка к маяку Транёй','hamaroy','Visit Bodø'],
+ 4140740:['Осень у подножия Стетинда','stetind'],3068636:['Зимний вид на массив','stetind','Visit Narvik'],
+ narv22:['Историческая тропа Rallarveien','narv2','Visit Narvik'],
+ narv26:['Скалы Verdenssvaet у Эфьорда','narv2','Visit Narvik'],
+ narv29:['Полуночное солнце в регионе Нарвика','narv2','Visit Narvik'],
+ lake7:['Осень на берегу Blåisvatnet','lake','Petr Pavlíček · Visit Lyngenfjord'],
+ pdf13:['Маяк и домик на мысе Люнгстува','book','Marie Angelsen · Visit Lyngenfjord'],
+ lyngen7:['Посадка на паром в Люнгсейдете','lyngen','Visit Lyngenfjord'],
+ lyngen8:['Люнгсейдет и горы полуострова Люнген','lyngen','Jan R. Olsen · Visit Lyngenfjord'],
+ saana0:['Саана со стороны озера Цахкалъярви','saana','Maarit Kyöstilä · Luontoon'],
+ saana2:['Саана и озеро Саанаярви','saana','Tiia Lepistö · Luontoon'],
+ saana4:['Летняя тропа на Саану','saana','Terhi Tuovinen / Metsähallitus · Luontoon']
+}
+official.book='https://www.visit-lyngenfjord.com/sites/cb_visitlyngenfjord/files/2022-07/Travelguide_Lyngenfjord_2022.pdf#page=23'
+official.fjord='https://www.visittromso.no/fjord-photo-tour'
+function frameInfo(id){
+ const [caption,source,author]=frames[id]||[locations[id][0],id]
+ return [caption,author||(source==='fjord'?'NorthernShots Tours · Visit Tromsø':locations[source][2]),official[source]]
+}
 function showPhoto(k){
- const [title,country,credit,description]=locations[k]
- const dialog=document.querySelector('#viewer')
- dialog.querySelector('figure').innerHTML='<img src="'+photoURL(k)+'" alt="'+title+'"><figcaption><h3>'+title+' · '+country+'</h3><p>'+description+'</p>'+link('Фото · '+credit,official[k])+'</figcaption>'
+ const [title,, ,description]=locations[k], ids=[k,...albums[k]]
+ const dialog=document.querySelector('#viewer'),figure=dialog.querySelector('figure')
+ figure.innerHTML='<div class="frame"><img alt=""><button aria-label="Предыдущий снимок">‹</button><button aria-label="Следующий снимок">›</button></div>'+
+ '<div class="thumbs">'+ids.map(id=>'<button aria-label="'+frameInfo(id)[0]+'"><img alt="" src="'+photoURL(id)+'"></button>').join('')+'</div>'+
+ '<figcaption><strong aria-live="polite"></strong><p>'+title+' · '+description+'</p><div></div></figcaption>'
+ const main=figure.querySelector('.frame img'),thumbs=figure.querySelectorAll('.thumbs button')
+ let current=0,start
+ function render(i){
+  current=(i+ids.length)%ids.length
+  const id=ids[current],[caption,credit,url]=frameInfo(id)
+  main.src=photoURL(id)
+  main.alt=caption
+  figure.querySelector('strong').textContent=(current+1)+' / '+ids.length+' · '+caption
+  figure.querySelector('figcaption div').innerHTML=link('Фото · '+credit,url)
+  thumbs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===current)))
+ }
+ thumbs.forEach((b,i)=>b.onclick=()=>render(i))
+ figure.querySelectorAll('.frame button').forEach((b,i)=>b.onclick=()=>render(current+(i?1:-1)))
+ dialog.onkeydown=e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();render(current+(e.key==='ArrowRight'?1:-1))}
+ }
+ main.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null
+ main.ontouchend=e=>{
+  if(!start)return
+  const end=e.changedTouches[0],dx=end.clientX-start.clientX
+  if(Math.abs(dx)>Math.max(45,Math.abs(end.clientY-start.clientY)))render(current+(dx<0?1:-1))
+  start=null
+ }
+ render(0)
  if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
 }
 function card(k){
  const [title,country,credit]=locations[k]
- return '<div class="place"><button type="button" onclick="showPhoto(\''+k+'\')" aria-label="Увеличить · '+title+'"><img decoding="async" src="'+photoURL(k)+'" alt="'+title+'"><span>'+country+'</span><b>'+title+'</b></button>'+link(credit,official[k])+'</div>'
+ return '<div class="place"><button type="button" onclick="showPhoto(\''+k+'\')" aria-label="Открыть галерею · '+title+'"><img decoding="async" src="'+photoURL(k)+'" alt="'+title+'"><small class="photoCount">'+(albums[k].length+1)+' фото</small><span>'+country+'</span><b>'+title+'</b></button>'+link(credit,official[k])+'</div>'
 }
 function setupGuide(){
  resources['Аэропорты']=Object.entries(airLinks).map(([id,url])=>[id+' · '+airports[id][0],url])
@@ -152,8 +239,9 @@ function setupIslands(){
   markers.forEach((p,j)=>p.getElement().classList.toggle('chosen',i===j))
   if(i<0){overview();$('#spotInfo').textContent='Выберите номер на карте или название остановки.';return}
   const [name,,time,pos,desc]=islandSpots[i]
+  const area=['kva','kva','kva','isles','sunset','iswalk','isles'][i]
   m.setView(pos,13,{animate:false})
-  $('#spotInfo').innerHTML='<b>'+name+' · '+time+'</b><p>'+desc+'</p>'+link('Google Maps',gmap(i))
+  $('#spotInfo').innerHTML='<b>'+name+' · '+time+'</b><p>'+desc+'</p>'+link('Google Maps',gmap(i))+' <button class="areaPhotos" onclick="showPhoto(\''+area+'\')">Фото окрестностей</button>'
  }
  buttons.forEach((b,i)=>b.onclick=()=>{select(i);if(matchMedia('(max-width:940px)').matches)$('#islandMap').scrollIntoView({block:'start'})})
  $('#fullIsles').onclick=()=>select(-1)

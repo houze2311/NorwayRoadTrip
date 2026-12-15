@@ -16,7 +16,7 @@ select{appearance:none;display:block;width:100%;margin-top:7px;padding:15px 40px
 .place button:hover img{transform:scale(1.05)}.place b{font-size:clamp(20px,1.8vw,28px);line-height:1.15;letter-spacing:-.03em}.place span{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:5px}
 .place>a{display:inline-block;font-size:13px;color:#425f5a;margin:8px 0 0 3px}
 #days .place{margin-top:14px}#days .place button{aspect-ratio:2}
-#viewer{padding:0;border:0;border-radius:16px;width:min(94vw,990px);background:#f7f7f2;color:#182e2c}#viewer::backdrop{background:#071918d9}#viewer figure{margin:0}#viewer img{display:block;width:100%;max-height:64vh;object-fit:contain;background:#11201e}#viewer button{position:absolute;top:14px;right:14px;background:#102625df;color:white;border-radius:50%;width:44px;height:44px;font-size:26px}figcaption{padding:0 24px 24px}figcaption p{margin-bottom:10px}figcaption a{font-size:14px}
+#viewer{padding:0;border:0;border-radius:16px;width:min(94vw,990px);background:#f7f7f2;color:#182e2c}#viewer::backdrop{background:#071918d9}#viewer figure{margin:0}#viewer img{display:block;width:100%;max-height:64vh;object-fit:contain;background:#11201e}#viewer>button{z-index:3;position:absolute;top:14px;right:14px;background:#102625df;color:white;border-radius:50%;width:44px;height:44px;font-size:26px}figcaption{padding:0 24px 24px}figcaption p{margin-bottom:10px}figcaption a{font-size:14px}
 #directory{display:grid;grid-template-columns:1fr 1fr;gap:0 4%;align-items:start}#directory a{display:block;padding:7px 0}#directory summary{margin-bottom:6px}
 @media(min-width:951px){#gallery .place:first-child{grid-column:span 2}#gallery .place:nth-child(-n+2) button{aspect-ratio:auto;height:clamp(255px,27vw,400px)}}
 @media(max-width:950px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.links{gap:16px}}
@@ -44,3 +44,15 @@ select{appearance:none;display:block;width:100%;margin-top:7px;padding:15px 40px
 @media(max-width:940px){.island-layout{grid-template-columns:100%;gap:24px}.island-panel{position:static}#islandPhotos{grid-template-columns:repeat(3,85%);overflow-x:auto;scroll-snap-type:x mandatory}#islandPhotos .place{scroll-snap-align:start}}
 @media(max-height:680px){.island-panel{position:static}}
 @media(max-width:1080px){.links{gap:14px}}
+.place .photoCount{position:absolute;top:14px;right:14px;z-index:2;background:#102625d9;color:white;font-size:13px;font-weight:600;line-height:1;padding:8px 11px;border-radius:20px}
+#viewer .frame{position:relative;background:#11201e}
+#viewer .frame img{height:min(56vh,620px);touch-action:pan-y pinch-zoom}
+#viewer .frame button{position:absolute;top:50%;transform:translateY(-50%);left:12px;width:44px;height:44px;border-radius:50%;background:#102625db;color:white;font:32px/1 sans-serif;padding:0}
+#viewer .frame button:last-child{left:auto;right:12px}
+#viewer .thumbs{display:flex;justify-content:center;gap:6px;padding:12px 8px}
+#viewer .thumbs button{width:min(16vw,86px);aspect-ratio:1.55;padding:2px;background:transparent;border-radius:8px;border:2px solid transparent}
+#viewer .thumbs img{height:100%;object-fit:cover;border-radius:4px}
+#viewer .thumbs button[aria-pressed=true]{border-color:#13695b}
+#viewer figcaption p{margin:6px 0;font-size:15px}
+#spotInfo .areaPhotos{color:inherit;background:transparent;padding:6px;text-decoration:underline;font:inherit}
+@media(max-width:600px){#viewer .frame img{height:40vh}#viewer figcaption{padding:0 16px 16px}}
