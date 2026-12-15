@@ -1,4 +1,6 @@
 const official={
+ isles:'https://www.visittromso.no/region/kvaloya-sommaroy',
+ kva:'https://www.visittromso.no/fjord-tour-kvaloya-and-sommaroy',
  marble:'https://visithelgeland.com/en/trip/hiking-to-marmorslottet-the-marble-castle/',
  torghatten:'https://visithelgeland.com/en/trip/hiking-to-torghatten/',
  sisters:'https://visithelgeland.com/en/trip/a-hiking-adventure-the-seven-sisters-all-seven-peaks-all-at-once/',
@@ -28,6 +30,8 @@ const airLinks={
  GEV:'https://gallivare.se/lapland-airport/lapland-airport-gallivare-flygplats/boka',AJR:'https://arvidsjaurairport.se/?lang=en',LLA:'https://www.swedavia.com/lulea/',RVN:'https://www.finavia.fi/en/airports/rovaniemi'
 }
 const locations={
+ isles:['Соммарёй','Норвегия','Vegard Stien · Visit Tromsø','Белый песок, бирюзовые бухты и силуэт горы Хоя. На остров ведёт мост с Квалёи.'],
+ kva:['Квалёя','Норвегия','Tromsø Accessible Tours · Visit Tromsø','Врезанные в берег фьорды и скалистые склоны к западу от Тромсё. Заезд в Эрсфьордботн по пути на Соммарёй.'],
  marble:['Marmorslottet','Норвегия','Kristoffer Møllevik · Visit Helgeland','У реки Гломога вода выточила чаши и арки в светлом мраморе. Держитесь вдали от мокрой кромки берега.'],
  torghatten:['Торгхаттен','Норвегия','Kristoffer Møllevik · Visit Helgeland','Внутри скалы — естественный тоннель длиной 160 м. На выходе открывается вид на острова Хельгеланда.'],
  sisters:['Семь сестёр','Норвегия','Kristoffer Møllevik · Visit Helgeland','Весь массив с парома на Херёй. Это отдельная морская прогулка, она не входит в автомобильное кольцо.'],
@@ -48,6 +52,7 @@ const locations={
  saana:['Килписъярви и Саана','Финляндия','Michael Bankare · Luontoon','Вечерняя остановка у озера за финской границей. На другой стороне озера видны горы Швеции.']
 }
 const resources={
+ 'Квалёя и Соммарёй':[['Острова · Visit Tromsø',official.isles],['Фьорды Квалёи',official.kva],['Как добраться','https://www.visittromso.no/getting-around'],['Паром Брейвикейдет – Свенсбю','https://svipper.no/menu/travel/timetables-and-maps/ferry-routes/']],
  'Хельгеланд':[['Мраморная река',official.marble],['Торгхаттен',official.torghatten],['Маркволл и Skjæringen',official.peak],['Траверс Семи сестёр',official.sisters],['Переправы на Fv17','https://visithelgeland.com/en/places/vevelstad-plan-your-visit-and-book-now-visithelgeland-com/']],
  'Швеция':[['Кируна и окрестности',official.kiruna],['Йокмокк','https://www.jokkmokk.com/'],['Сарек · подъезды и Sitoälvsbron','https://www.sverigesnationalparker.se/en/parks/sarek-national-park/visit-the-park/getting-here'],['Карта Сарека','https://www.sverigesnationalparker.se/en/parks/sarek-national-park/map'],['Вершина Skierfe',official.skierfe],['STF Aktse · бронирование и лодка',official.aktse],['Laponia · мосты и тропы','https://laponia.nu/en/latest-information-within-the-world-heritage-site/'],['Laponia · правила','https://laponia.nu/en/how-to-behave-within-the-laponia-world-heritage-site/'],['Арьеплуг и Silvervägen',official.tour]],
  'Норвегия':[['Рогнан и долина Салтдал',official.saltdal],['Хамарёй',official.hamaroy],['Площадка у Стетинда',official.stetind],['Нарвик летом',official.narv2],['Канатная дорога Нарвика',official.narvik],['Люнгенские Альпы · подъезды',official.lyngen],['Blåisvatnet · парковка и тропа',official.lake],['Люнгстува · тропа к маяку',official.cape],['Шиботн · музей','https://www.visit-lyngenfjord.com/skibotn-market-place-nord-troms-museum']],
@@ -76,6 +81,8 @@ function setupGuide(){
 function stageGuide(d){
  const airportId=d.ids.find(k=>airLinks[k])
  if(airportId)return '<p>'+link('Официальный сайт · '+airportId,airLinks[airportId])+'</p>'
+ if(d.row[3]==='kva')return card('kva')+card('isles')
+ if(d.row[3]==='isles')return card('isles')+'<p>'+link(...resources['Квалёя и Соммарёй'][3])+'</p>'
  if(d.row[3]==='torghatten')return card('torghatten')+'<p>'+link('Расписание обоих паромов',resources['Дороги и паромы'][3][1])+'</p>'
  if(['peak','marble'].includes(d.row[3]))return card(d.row[3])
  if(d.ids[0]==='ST'||(d.ids[0]==='J'&&d.ids.includes('ST')))return '<p>'+link('Швеция · дорожная обстановка',resources['Дороги и паромы'][0][1])+'</p>'
@@ -84,6 +91,7 @@ function stageGuide(d){
  return card(key)+(extra[key]||[]).map(x=>'<p>'+link(...x)+'</p>').join('')
 }
 const hikes=[
+ ['isles','Ørnfløya · вид на Соммарёй','≈2,4 км','Набор ≈155 м','Лёгкий','2–3 ч с остановками','Старт на Квалёе со стороны Brensholmvegen. С гребня видно архипелаг и мост. На фото берег Соммарёя. Парковка небольшая, перед выходом сверьтесь с рейсом парома.','https://www.earthtrekkers.com/ornfloya-hike-sommaroy-norway/','OR'],
  ['aktse','Подход к Актсе','10 или 16 км в одну сторону','Домик ≈560 м','Средний','Полдня','С лодкой около 10 км пешком. На обратном пути повторите переход. Виды на озеро открываются ближе к домику.',official.aktse,'A'],
  ['delta','Skierfe · панорама Рападален','≈16 км','Вершина 1 179 м · набор ≈840 м','Сложный','6–8 ч','Дельта с вершины. В тумане не подходите к краю обрыва.','https://storm.ski/guidebooks/sweden-norway-lapland-kungsleden-sarek-jamtland-essential-day-hikes','P'],
  ['marble','Marmorslottet · мраморная река','2,4 км','Набор ≈50 м в одну сторону','Сложный','40–80 мин ходьбы','Светлые чаши над бурной водой. Крутой спуск скользит после дождя. Дроны запрещены.',official.marble,'MA'],

@@ -8,9 +8,9 @@ const icon=n=>'<svg style="display:block" width="21" height="21" viewBox="0 0 24
 'M2 17v-5l3-7h14l3 7v5H2M3 11h18M5 14h2m10 0h2M4 17v3h3v-3m10 0v3h3v-3',
 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2'][n]+'"/></svg>'
 document.querySelectorAll('i').forEach(i=>i.innerHTML=icon(i.dataset.icon))
-const pics=['marble','delta','torghatten','sisters','peak','lake','stetind','narv2','saana'].map(k=>[k,locations[k][0]+', '+locations[k][1]])
+const pics=['isles','marble','delta','torghatten','sisters','peak','lake','stetind','narv2','saana'].map(k=>[k,locations[k][0]+', '+locations[k][1]])
 let index=0
-function slide(d){index=(index+d+pics.length)%pics.length;const [file,title]=pics[index];$('#photo').src=photoURL(file);$('#photo').alt=title;$('#label').innerHTML=icon(4)+link(title,official[file]);$('#count').textContent='0'+(index+1)+'  /  0'+pics.length}
+function slide(d){index=(index+d+pics.length)%pics.length;const [file,title]=pics[index];$('#photo').src=photoURL(file);$('#photo').alt=title;$('#label').innerHTML=icon(4)+link(title,official[file]);$('#count').textContent=String(index+1).padStart(2,'0')+'  /  '+pics.length}
 slide(0)
 const data=[
 ['Кируна — Йокмокк','Через Елливаре. Купите продукты для Актсе и заправьтесь до выезда в горы. Вечером прогуляйтесь у озера Талватис.','Йокмокк','Jokkmokk'],
@@ -31,20 +31,20 @@ const airports={
  GEV:['Елливаре','Швеция','J'], AJR:['Арвидсъяур','Швеция','J'],
  LLA:['Лулео','Швеция','J'], RVN:['Рованиеми','Финляндия','K']
 }
-const cities={ST:'Стуруман',HE:'Хемаван',MO:'Му-и-Рана',MA:'Marmorslottet',HA:'Хаттфьелльдал',BR:'Брённёйсунн',TO:'Торгхаттен',HN:'Хорн',AN:'Андалсвоген',VE:'Вевельстад',FO:'Форвик',TJ:'Тьётта',SY:'Семь сестёр',SA:'Саннесшёэн',K:'Кируна',J:'Йокмокк',S:'Мост',A:'Актсе',P:'Skierfe',R:'Рогнан',I:'Иннхавет',N:'Нарвик',L:'Люнгсейдет',F:'Килписъярви',B:'Парковка озера',U:'Руссельв',V:'Арвидсъяур',Q:'Каресуандо',D:'Драг',C:'Чёпсвик',O:'Ольдердален'}
+const cities={ER:'Квалёя · Эрсфьорд',SO:'Соммарёй',OR:'Ørnfløya',SB:'Страумсбукта',BF:'Брейвикейдет',SV:'Свенсбю',ST:'Стуруман',HE:'Хемаван',MO:'Му-и-Рана',MA:'Marmorslottet',HA:'Хаттфьелльдал',BR:'Брённёйсунн',TO:'Торгхаттен',HN:'Хорн',AN:'Андалсвоген',VE:'Вевельстад',FO:'Форвик',TJ:'Тьётта',SY:'Семь сестёр',SA:'Саннесшёэн',K:'Кируна',J:'Йокмокк',S:'Мост',A:'Актсе',P:'Skierfe',R:'Рогнан',I:'Иннхавет',N:'Нарвик',L:'Люнгсейдет',F:'Килписъярви',B:'Парковка озера',U:'Руссельв',V:'Арвидсъяур',Q:'Каресуандо',D:'Драг',C:'Чёпсвик',O:'Ольдердален'}
 const airport=$('#airport'),variant=$('#variant')
 for(const [id,[name,country]] of Object.entries(airports))airport.add(new Option(id+' · '+name+' · '+country,id))
-let lengthDays=12
+let lengthDays=15
 const tour=$('#tour')
 try{
  const prefs=JSON.parse(localStorage.lapland)
  if(airports[prefs.air])airport.value=prefs.air
  if(prefs.mode==='road')variant.value='road'
- if([10,11,12,14].includes(prefs.days))lengthDays=prefs.days
- if(['classic','marble','coast'].includes(prefs.tour))tour.value=prefs.tour
+ if([10,11,12,14,15].includes(prefs.days))lengthDays=prefs.days
+ if(prefs.version===4&&['classic','marble','coast','islands','shortIslands'].includes(prefs.tour))tour.value=prefs.tour
 }catch{}
 const requestedTour=new URLSearchParams(location.search).get('tour')
-if(['coast','classic','marble'].includes(requestedTour))tour.value=requestedTour
+if(['coast','classic','marble','islands','shortIslands'].includes(requestedTour))tour.value=requestedTour
 const map=L.map('atlas',{minZoom:4,maxZoom:14,scrollWheelZoom:false,preferCanvas:true,attributionControl:false,zoomSnap:.25})
 L.control.attribution({prefix:false}).addTo(map).addAttribution('Natural Earth · OSRM · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>')
 land.forEach(path=>L.polygon(path,{interactive:false,weight:1,color:'#8aa59b',fillColor:'#f6f5ea',fillOpacity:1}).addTo(map))
@@ -55,21 +55,23 @@ function segment(a,b){
  let [km,min,line]=direct||rev||[0,0,[points[a],points[b]]]
  if(!direct&&rev)line=line.slice().reverse()
  if(a==='L'&&b==='O')min=40
- const mode=!direct&&!rev?'walk':a.length===3||b.length===3?'air':['LO','DC','HNAN','FOTJ'].includes(a+b)?'ship':'car'
+ const mode=!direct&&!rev?'walk':a.length===3||b.length===3?'air':['LO','DC','HNAN','FOTJ','BFSV'].includes(a+b)?'ship':'car'
  return {a,b,km,min,line,mode}
 }
 function stage(row,path){
  const ids=path.split(' '),legs=ids.slice(1).map((b,i)=>segment(ids[i],b))
  const sum=k=>legs.reduce((s,l)=>s+l[k],0)
  const drive=ids.filter(id=>!['A','P'].includes(id))
- const link=drive.length<2?'https://www.google.com/maps/search/?api=1&query='+points.P.join(','):'https://www.google.com/maps/dir/'+drive.map(id=>points[id].join(',')).join('/')+'/'
+ const link=drive.length<2?'https://www.google.com/maps/search/?api=1&query='+points.P.join(','):'https://www.google.com/maps/dir/'+drive.flatMap(id=>id==='ER'?['69.55768,18.81575',points[id].join(',')]:[points[id].join(',')]).join('/')+'/'
  return {row,ids,legs,km:sum('km'),min:legs.reduce((t,l)=>t+(l.mode==='ship'?0:l.min),0),link}
 }
 function build(air,n,road,route='classic'){
- const anchor=airports[air][2]
+ const islands=route==='islands'||route==='shortIslands'
+ if(islands)route=route==='islands'?'coast':'marble'
+ const anchor=air==='TOS'&&islands?'SO':airports[air][2]
  const days=data.map((row,i)=>stage(row,sequences[i]))
  if(road)days[10]=stage(['Вдоль фьорда в Финляндию','Езжайте на юг по дороге 868 в Отерен, затем по E6 к Шиботну и по E8 к финской границе. Этот вариант обходится без парома в Ольдердален.','Килписъярви'],'L F')
- if(route==='coast'||n===10)days.splice(9,1)
+ if(islands||route==='coast'||n===10)days.splice(9,1)
  if(n<12||route!=="classic")days.splice(5,2,stage(['Рогнан — Стетинд — Нарвик','Ранний выезд через Фёуске и Иннхавет к причалу в Драге. '+data[6][1],'Нарвик'],'R I D C N'))
  const marble=stage(['Marmorslottet — Рогнан','От Му-и-Раны около 45 км до парковки Fisktjønna. Последние километры по узкой дороге. Оставьте 1,5–2 часа на тропу и фото. На мраморе просят снимать обувь. Река бурная, ограждений нет. Затем возвращайтесь к E6 и через Полярный круг езжайте в Рогнан.','Рогнан','marble'],'MO MA R')
  if(route==='marble'){
@@ -81,6 +83,12 @@ function build(air,n,road,route='classic'){
    stage(['Стуруман — Брённёйсунн','Через Хаттфьелльдал и перевал Тусенфьеллет к морю. Проверьте расписания двух завтрашних паромов.','Брённёйсунн'],'ST HA BR'),
    stage(['Торгхаттен и дорога Fv17','Утром пройдите через скальный тоннель. Дальше две переправы на Fv17 — Horn – Andalsvågen и Forvik – Tjøtta. Время на паромы и очереди добавьте отдельно.','Саннесшёэн','torghatten'],'BR TO HN AN VE FO TJ SA'),
    stage(['Семь сестёр — Му-и-Рана','Начните рано от парковки Markvoll. При хорошей погоде выберите одну вершину Skjæringen, затем вернитесь к машине. Если облака низко, ограничьтесь видами с побережья. После прогулки около двух часов до Му-и-Раны.','Му-и-Рана','peak'],'SA SY MO'),marble)
+ }
+ if(islands){
+  const pos=days.findIndex(d=>d.ids.join(' ')==='N L')
+  days.splice(pos,1,
+   stage(['Квалёя — Соммарёй','Из Нарвика через Маланген и подводный тоннель Ryatunnelen на Квалёю. Остановитесь у Эрсфьорда в Ersfjordbotn. Дальше по дороге 862 вдоль озёр и побережья к мосту на Соммарёй. Оставьте вечер для прогулки по белому песку с видом на гору Хоя.','Соммарёй','kva'],'N ER SO'),
+   stage(['Ørnfløya — Люнгенские Альпы','Утром вернитесь по мосту на Квалёю. От небольшой парковки на Brensholmvegen поднимитесь на Ørnfløya ради панорамы Соммарёя. Затем по южному берегу через Страумсбукту и Тромсё к причалу Брейвикейдет. Паром до Свенсбю идёт около 20 минут. До Люнгсейдета останется 22 км.','Люнгсейдет','isles'],'SO OR SB BF SV L'))
  }
  const start=days.findIndex(d=>d.ids[0]===anchor)
  const base=cities[anchor]
@@ -111,7 +119,7 @@ function draw(i=-1){
   const width=label.length*7+16
   const direction=p.x+width+14>size.x?'left':'right'
   const x=direction==='left'?p.x-width-10:p.x+10
-  const permanent=port||(!boxes.some(b=>Math.abs(p.y-b.y)<24&&x<b.end&&x+width>b.x)&&(i>=0||!'DBCUOS'.includes(k)))
+  const permanent=port||(!boxes.some(b=>Math.abs(p.y-b.y)<24&&x<b.end&&x+width>b.x)&&(i>=0||!['D','B','C','U','O','S','SB','BF','SV','OR'].includes(k)))
   if(permanent)boxes.push({x,y:p.y,end:x+width})
   marker.bindTooltip(label,{permanent,direction,className:port?'pin port':'pin',opacity:1,offset:[direction==='left'?-4:4,0]})
   marker.on('click',()=>draw(stages.findIndex(d=>d.ids.includes(k))))
@@ -120,17 +128,18 @@ function draw(i=-1){
  $('#focus').innerHTML=i<0?'≈ '+stages.reduce((s,d)=>s+d.km,0).toLocaleString('ru')+' км с паромами и дорогой в аэропорт':detail(stages[i])+' · <a target="_blank" rel="noopener" href="'+stages[i].link+'">Google Maps</a>'
 }
 function plan(n){
- if(tour.value!=='classic')n=tour.value==='coast'?14:12
- else if(n===14)n=12
+ if(tour.value!=='classic')n=tour.value==='islands'?15:tour.value==='coast'?14:12
+ else if(n>12)n=12
  lengthDays=n
  const air=airport.value,road=variant.value==='road'
- try{localStorage.lapland=JSON.stringify({air,tour:tour.value,days:n,mode:variant.value})}catch{}
+ try{localStorage.lapland=JSON.stringify({version:4,air,tour:tour.value,days:n,mode:variant.value})}catch{}
  stages=build(air,n,road,tour.value)
+ $('.intro p').textContent=n+' дней · '+(stages.some(d=>d.ids.includes('SO'))?(n===15?'Сарек, Хельгеланд, Квалёя, Соммарёй и Люнгенские Альпы.':'Сарек, мраморная река, Квалёя, Соммарёй и Люнгенские Альпы.'):'Кольцо по Швеции, Норвегии и Финляндии через Сарек и Люнгенские Альпы.')
  renderHikes(stages)
  $('.tabs').innerHTML=tour.value!=='classic'?'<b>'+n+' дней без перелётов</b>':[10,11,12].map(k=>'<button aria-pressed="'+(k===n)+'" onclick="plan('+k+')">'+k+' дней</button>').join('')
  $('.stats').innerHTML=[[1,n+' дней','Без перелётов'],[5,'3 страны','Через Финляндию'],[6,air,'Старт и финиш'],[7,'Август','Сезон поездки']].map(([i,v,t])=>'<div class="stat">'+icon(i)+'<div><b>'+v+'</b><small>'+t+'</small></div></div>').join('')
  const d=stages[0]
- $('#summary').textContent='Первая и последняя ночёвка — '+d.row[2]+'. От аэропорта около '+d.km+' км ('+duration(d.min).trim()+'). Прилёт и вылет отдельно от '+n+' дней маршрута. '+((n===10||n===14)?'Один полный день в Альпах. ':'Два полных дня в Альпах. ')+(n===12&&tour.value==='classic'?'Ночёвка в Хамарёе. ':'Из Рогнана до Нарвика за один день. ')+(air==='RVN'?'Для длинных перегонов понадобится ранний прилёт и поздний вылет.':'')
+ $('#summary').textContent='Первая и последняя ночёвка — '+d.row[2]+'. От аэропорта около '+d.km+' км ('+duration(d.min).trim()+'). Прилёт и вылет отдельно от '+n+' дней маршрута. '+(stages.some(d=>d.ids.includes('SO'))?'В программе острова Квалёя и Соммарёй с ночёвкой на Соммарёе. ':'')+(!stages.some(d=>d.ids.includes('U'))?'Один полный день в Альпах. ':'Два полных дня в Альпах. ')+(n===12&&tour.value==='classic'?'Ночёвка в Хамарёе. ':'Из Рогнана до Нарвика за один день. ')+(air==='RVN'?'Для длинных перегонов понадобится ранний прилёт и поздний вылет.':'')
  $('#days').innerHTML=stages.map((s,i)=>'<details><summary><span>'+(i===0?'Прилёт':i===n+1?'Вылет':'День '+i)+'</span>'+s.row[0]+'</summary><div class="info">'+detail(s)+'</div>'+stageGuide(s)+hikes.filter(h=>trailDays(stages,h[8]).includes(i)).map(h=>'<p class="info">'+[h[2],h[3],h[4],h[5]].join(' · ')+'</p>').join('')+'<p>'+s.row[1]+'</p>'+(s.row[2]?'<b>Ночлег · '+s.row[2]+'</b>':'')+'<div class="actions"><button class="show">На карте</button><a target="_blank" rel="noopener" href="'+s.link+'">Google Maps</a></div></details>').join('')
  document.querySelectorAll('#days details').forEach((el,i)=>{
   el.ontoggle=()=>{if(el.open){document.querySelectorAll('#days details[open]').forEach(o=>{if(o!==el)o.open=false});draw(i)}else if(!$('#days details[open]'))draw()}
