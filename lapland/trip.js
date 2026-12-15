@@ -87,8 +87,8 @@ function build(air,n,road,route='classic'){
  if(islands){
   const pos=days.findIndex(d=>d.ids.join(' ')==='N L')
   days.splice(pos,1,
-   stage(['Квалёя — Соммарёй','Из Нарвика через Маланген и подводный тоннель Ryatunnelen на Квалёю. Остановитесь у Эрсфьорда в Ersfjordbotn. Дальше по дороге 862 вдоль озёр и побережья к мосту на Соммарёй. Оставьте вечер для прогулки по белому песку с видом на гору Хоя.','Соммарёй','kva'],'N ER SO'),
-   stage(['Ørnfløya — Люнгенские Альпы','Утром вернитесь по мосту на Квалёю. От небольшой парковки на Brensholmvegen поднимитесь на Ørnfløya ради панорамы Соммарёя. Затем по южному берегу через Страумсбукту и Тромсё к причалу Брейвикейдет. Паром до Свенсбю идёт около 20 минут. До Люнгсейдета останется 22 км.','Люнгсейдет','isles'],'SO OR SB BF SV L'))
+   stage(['Квалёя — Соммарёй','Из Нарвика через Маланген и подводный тоннель Ryatunnelen на Квалёю. Остановитесь у Эрсфьорда в Ersfjordbotn. На дороге 862 сделайте остановки у Катт-фьорда в Sjøtun и на пляже Sandvika. От мыса Rørvikneset виден мост на Соммарёй. Вечером пройдите к пляжу Steinsvika с видом на гору Хоя.','Соммарёй','kva'],'N ER SO'),
+   stage(['Ørnfløya — Люнгенские Альпы','Утром выберите один подъём. Основной вариант — вернуться по мосту на Квалёю. От небольшой парковки на Brensholmvegen поднимитесь на Ørnfløya ради панорамы Соммарёя. Затем по южному берегу через Страумсбукту и Тромсё к причалу Брейвикейдет. Паром до Свенсбю идёт около 20 минут. До Люнгсейдета останется 22 км.','Люнгсейдет','isles'],'SO OR SB BF SV L'))
  }
  const start=days.findIndex(d=>d.ids[0]===anchor)
  const base=cities[anchor]
@@ -136,6 +136,7 @@ function plan(n){
  stages=build(air,n,road,tour.value)
  $('.intro p').textContent=n+' дней · '+(stages.some(d=>d.ids.includes('SO'))?(n===15?'Сарек, Хельгеланд, Квалёя, Соммарёй и Люнгенские Альпы.':'Сарек, мраморная река, Квалёя, Соммарёй и Люнгенские Альпы.'):'Кольцо по Швеции, Норвегии и Финляндии через Сарек и Люнгенские Альпы.')
  renderHikes(stages)
+ updateIslandDates(stages)
  $('.tabs').innerHTML=tour.value!=='classic'?'<b>'+n+' дней без перелётов</b>':[10,11,12].map(k=>'<button aria-pressed="'+(k===n)+'" onclick="plan('+k+')">'+k+' дней</button>').join('')
  $('.stats').innerHTML=[[1,n+' дней','Без перелётов'],[5,'3 страны','Через Финляндию'],[6,air,'Старт и финиш'],[7,'Август','Сезон поездки']].map(([i,v,t])=>'<div class="stat">'+icon(i)+'<div><b>'+v+'</b><small>'+t+'</small></div></div>').join('')
  const d=stages[0]
@@ -152,3 +153,4 @@ airport.onchange=variant.onchange=()=>plan(lengthDays)
 tour.onchange=()=>{if(location.protocol.startsWith('http'))history.replaceState(null,'','?tour='+tour.value+location.hash);plan(lengthDays)}
 plan(lengthDays)
 setupGuide()
+setupIslands()

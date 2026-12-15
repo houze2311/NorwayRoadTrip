@@ -29,3 +29,18 @@ select{appearance:none;display:block;width:100%;margin-top:7px;padding:15px 40px
 .trail-info{padding:18px 20px 24px}.trail-info strong{color:#246154;font-size:14px}.trail-info h3{line-height:1.15;font-size:23px}
 .trail-info dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;padding-block:14px;border-block:1px solid #d9e3dd}
 .trail-info dd{margin:0;font-weight:600;text-align:right}.trail-info dt{color:#506563}
+#islandDates{margin:18px 0 24px;max-width:850px}
+#islandPhotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:32px}
+.island-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:4%;align-items:start}
+.island-panel{position:sticky;top:10px;background:#e2ece7;border-radius:20px;padding:18px;min-width:0}
+.island-panel .flex{flex-direction:row;align-items:center}
+#islandMap{height:clamp(280px,43vh,460px);background:#b9dbe5;isolation:isolate;border-radius:14px;margin:12px 0}
+#islandMap .leaflet-control-attribution{font-size:11px}
+#islandMap .isPin,.stop b{background:#ffcb57;border:2px solid #163b36;color:#163b36;display:grid;place-items:center;border-radius:50%;font:700 14px system-ui}
+#islandMap .chosen,.stop button[aria-pressed=true] b{color:#fff;background:#163b36}
+.stop{padding:16px 0;border-top:1px solid #cad6ce}.stop button{display:flex;align-items:center;gap:12px;text-align:left;padding:0;font-size:20px;font-weight:650}
+.stop b{width:32px;height:32px;flex-shrink:0}.stop p,#spotInfo p{margin:8px 0}
+.stop small,.island-panel small{display:block;color:#42615b;font-size:14px;font-weight:400}.stop a{font-size:14px}.island-panel small{margin-top:12px}
+@media(max-width:940px){.island-layout{grid-template-columns:100%;gap:24px}.island-panel{position:static}#islandPhotos{grid-template-columns:repeat(3,85%);overflow-x:auto;scroll-snap-type:x mandatory}#islandPhotos .place{scroll-snap-align:start}}
+@media(max-height:680px){.island-panel{position:static}}
+@media(max-width:1080px){.links{gap:14px}}

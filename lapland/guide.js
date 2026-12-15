@@ -1,4 +1,6 @@
 const official={
+ iswalk:'https://www.visittromso.no/5-easy-hikes',
+ sunset:'https://www.sommaroy.no/activity-guide/hiking-in-the-area',
  isles:'https://www.visittromso.no/region/kvaloya-sommaroy',
  kva:'https://www.visittromso.no/fjord-tour-kvaloya-and-sommaroy',
  marble:'https://visithelgeland.com/en/trip/hiking-to-marmorslottet-the-marble-castle/',
@@ -30,6 +32,8 @@ const airLinks={
  GEV:'https://gallivare.se/lapland-airport/lapland-airport-gallivare-flygplats/boka',AJR:'https://arvidsjaurairport.se/?lang=en',LLA:'https://www.swedavia.com/lulea/',RVN:'https://www.finavia.fi/en/airports/rovaniemi'
 }
 const locations={
+ sunset:['Хоя в вечернем свете','Соммарёй','Sommarøy Arctic Hotel','Характерный силуэт острова Хоя виден с пляжа Steinsvika. Чтобы полюбоваться им с берега, не нужна лодка.'],
+ iswalk:['Вечер на Квалёе','Норвегия','Rebecca Skoog · Visit Tromsø','Вид с гор Квалёи в летнем свете. Точный обзор с тропы зависит от выбранного склона.'],
  isles:['Соммарёй','Норвегия','Vegard Stien · Visit Tromsø','Белый песок, бирюзовые бухты и силуэт горы Хоя. На остров ведёт мост с Квалёи.'],
  kva:['Квалёя','Норвегия','Tromsø Accessible Tours · Visit Tromsø','Врезанные в берег фьорды и скалистые склоны к западу от Тромсё. Заезд в Эрсфьордботн по пути на Соммарёй.'],
  marble:['Marmorslottet','Норвегия','Kristoffer Møllevik · Visit Helgeland','У реки Гломога вода выточила чаши и арки в светлом мраморе. Держитесь вдали от мокрой кромки берега.'],
@@ -52,7 +56,7 @@ const locations={
  saana:['Килписъярви и Саана','Финляндия','Michael Bankare · Luontoon','Вечерняя остановка у озера за финской границей. На другой стороне озера видны горы Швеции.']
 }
 const resources={
- 'Квалёя и Соммарёй':[['Острова · Visit Tromsø',official.isles],['Фьорды Квалёи',official.kva],['Как добраться','https://www.visittromso.no/getting-around'],['Паром Брейвикейдет – Свенсбю','https://svipper.no/menu/travel/timetables-and-maps/ferry-routes/']],
+ 'Квалёя и Соммарёй':[['Острова · Visit Tromsø',official.isles],['Фьорды Квалёи',official.kva],['Как добраться','https://www.visittromso.no/getting-around'],['Паром Брейвикейдет – Свенсбю','https://svipper.no/menu/travel/timetables-and-maps/ferry-routes/'],['Катт-фьорд и побережье','https://www.visittromso.no/fjord-photo-tour'],['Прогулки по Соммарёю',official.sunset],['Hillesøytoppen · Visit Tromsø',official.iswalk],['Карта подъёма на Хиллесёй','https://ut.no/turforslag/1114368/topptur-til-hillesya']],
  'Хельгеланд':[['Мраморная река',official.marble],['Торгхаттен',official.torghatten],['Маркволл и Skjæringen',official.peak],['Траверс Семи сестёр',official.sisters],['Переправы на Fv17','https://visithelgeland.com/en/places/vevelstad-plan-your-visit-and-book-now-visithelgeland-com/']],
  'Швеция':[['Кируна и окрестности',official.kiruna],['Йокмокк','https://www.jokkmokk.com/'],['Сарек · подъезды и Sitoälvsbron','https://www.sverigesnationalparker.se/en/parks/sarek-national-park/visit-the-park/getting-here'],['Карта Сарека','https://www.sverigesnationalparker.se/en/parks/sarek-national-park/map'],['Вершина Skierfe',official.skierfe],['STF Aktse · бронирование и лодка',official.aktse],['Laponia · мосты и тропы','https://laponia.nu/en/latest-information-within-the-world-heritage-site/'],['Laponia · правила','https://laponia.nu/en/how-to-behave-within-the-laponia-world-heritage-site/'],['Арьеплуг и Silvervägen',official.tour]],
  'Норвегия':[['Рогнан и долина Салтдал',official.saltdal],['Хамарёй',official.hamaroy],['Площадка у Стетинда',official.stetind],['Нарвик летом',official.narv2],['Канатная дорога Нарвика',official.narvik],['Люнгенские Альпы · подъезды',official.lyngen],['Blåisvatnet · парковка и тропа',official.lake],['Люнгстува · тропа к маяку',official.cape],['Шиботн · музей','https://www.visit-lyngenfjord.com/skibotn-market-place-nord-troms-museum']],
@@ -81,8 +85,8 @@ function setupGuide(){
 function stageGuide(d){
  const airportId=d.ids.find(k=>airLinks[k])
  if(airportId)return '<p>'+link('Официальный сайт · '+airportId,airLinks[airportId])+'</p>'
- if(d.row[3]==='kva')return card('kva')+card('isles')
- if(d.row[3]==='isles')return card('isles')+'<p>'+link(...resources['Квалёя и Соммарёй'][3])+'</p>'
+ if(d.row[3]==='kva')return '<p><a href="#islands">Пять остановок до ночёвки · карта</a></p>'+card('kva')+card('isles')
+ if(d.row[3]==='isles')return '<p><a href="#islands">Сравнить Ørnfløya и Hillesøytoppen</a></p>'+card('isles')+'<p>'+link(...resources['Квалёя и Соммарёй'][3])+'</p>'
  if(d.row[3]==='torghatten')return card('torghatten')+'<p>'+link('Расписание обоих паромов',resources['Дороги и паромы'][3][1])+'</p>'
  if(['peak','marble'].includes(d.row[3]))return card(d.row[3])
  if(d.ids[0]==='ST'||(d.ids[0]==='J'&&d.ids.includes('ST')))return '<p>'+link('Швеция · дорожная обстановка',resources['Дороги и паромы'][0][1])+'</p>'
@@ -99,6 +103,7 @@ const hikes=[
  ['peak','Семь сестёр · Skjæringen','≈9–12 км','Вершина 1 037 м','Средний по местной шкале','6–8 ч с запасом','Подъём из Маркволла. С гребня видны скалы Твиллинган и острова. Запланируйте полный день с учётом дороги.',official.peak,'SY'],
  ['lake','Озеро Blåisvatnet','8 км','Высшая точка 189 м','Средний','≈3 ч','Лучший вид на ледник открывается с каменистого берега. Последний участок проходит по валунам.',official.lake,'B'],
  ['cape','Люнгстува · тропа к маяку','6 км','Высшая точка 90 м','Лёгкий','2–3 ч','От Руссельва вдоль моря до северного края полуострова. Включено в варианты с двумя днями в Альпах.',official.cape,'U'],
+ ['sunset','Hillesøytoppen · остров Хиллесёй','≈1,4 км туда и обратно','Вершина 210 м · набор ≈204 м','Короткий, крутой','Около 2 ч','Альтернатива Ørnfløya. От дома общины вверх по прямой тропе и обратно. В начале крутой склон с верёвкой. Сверху видны Сеня и Хоя. На фото Хоя с берега.','https://ut.no/turforslag/1114368/topptur-til-hillesya'],
  ['sisters','Все семь вершин','24–27 км в одну сторону','Высота до 1 072 м · набор 2 500–3 000 м','Очень сложный','12–20 ч','Траверс с разными точками старта и финиша. Нужен отдельный день и транспорт обратно. На фото вид с моря.',official.sisters],
  ['torghatten','Торгхаттен · вершина','≈3 км','Набор ≈250 м','Сложный','1,5–3 ч','Отдельный крутой подъём с открытыми участками. Не входит в прогулку через тоннель, показанный на снимке.',official.torghatten],
  ['saana','Саана · над Килписъярви','≈8,6 км','Вершина 1 029 м','Сложный','4–6 ч','Панорама озера и шведских гор. Для восхождения добавьте полдня. На фото вид на саму гору.',official.saana],
@@ -113,4 +118,44 @@ function renderHikes(stages){
  const flag=ns.length?(ns.length===1?'День ':'Дни ')+ns.join(' и '):id?'Другой вариант маршрута':'Отдельный выход'
  return '<article>'+card(k)+'<div class="trail-info"><strong>'+flag+'</strong><h3>'+title+'</h3><dl>'+[['Дистанция',km],['Высота',height],['Сложность',level],['Время',time]].map(([key,val])=>'<dt>'+key+'</dt><dd>'+val+'</dd>').join('')+'</dl><p>'+desc+'</p>'+link('Описание тропы',url)+'</div></article>'
  }).join('')
+}
+
+const islandSpots=[
+ ['Ersfjordbotn','Квалёя','20–30 мин',[69.6936,18.617],'С берега у посёлка посмотрите вдоль узкого Эрсфьорда. Крутые склоны обрамляют воду с двух сторон. Лучший первый кадр поездки по острову.'],
+ ['Sjøtun · Kattfjorden','Квалёя','10–15 мин',[69.59429,18.28422],'Короткая пауза у воды по дороге 862. С общедоступного берега хорошо видны Катт-фьорд и горы напротив. Не заходите на рабочие причалы.'],
+ ['Sandvika','Квалёя','30–45 мин',[69.61889,18.09284],'Светлый песок и бирюзовая вода перед поворотом на Соммарёй. В солнечный день здесь стоит задержаться. До пляжа пройдите пешком от парковки.'],
+ ['Rørvikneset · Sommarøybrua','Квалёя','10–15 мин',[69.62167,18.05823],'С берега перед мостом видны пролив и изгиб дороги над водой. Если площадка занята, продолжайте движение. На мосту не останавливайтесь.'],
+ ['Steinsvika','Соммарёй','30–60 мин',[69.63064,18.03073],'Мой выбор для вечерней прогулки. На горизонте виден остров Хоя с характерной скошенной вершиной. У пляжа нет своей парковки. Идите пешком от места ночлега, если живёте рядом.'],
+ ['Ørnfløya','Квалёя','2–3 ч',[69.607944,18.070056],'Основной утренний хайк. С высоты видны Соммарёй, белые отмели и мост. От парковки Brensholmvegen около 2,4 км туда и обратно, набор 155 м. Лёгкий.'],
+ ['Hillesøytoppen','Хиллесёй · рядом с Соммарёем','≈2 ч',[69.6396,17.9865],'Вместо Ørnfløya можно проехать по мосту на соседний остров. От дома общины до вершины 210 м и обратно около 1,4 км. Подъём крутой, в начале есть верёвка. Сверху видны Хоя и Сеня.']
+]
+function updateIslandDates(days){
+ const a=days.findIndex(d=>d.row[3]==='kva'),b=days.findIndex(d=>d.row[3]==='isles')
+ $('#islandDates').textContent=a<0?'Эти остановки есть в вариантах на 15 и 12 дней с островами.':('День '+a+' · пять остановок по пути из Нарвика на Соммарёй. День '+b+' · один из двух хайков перед паромом в Свенсбю.'+(a>b?' При старте в Тромсё кольцо начинается и заканчивается на Соммарёе.':''))
+}
+function setupIslands(){
+ $('#islandPhotos').innerHTML=['kva','isles','sunset'].map(card).join('')
+ const m=L.map('islandMap',{scrollWheelZoom:false,zoomSnap:.25,minZoom:7,maxZoom:15,preferCanvas:true,attributionControl:false})
+ L.control.attribution({prefix:false}).addTo(m).addAttribution('Natural Earth · OSRM · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>')
+ land.forEach(path=>L.polygon(path,{interactive:false,weight:1,color:'#8aa59b',fillColor:'#f6f5ea',fillOpacity:1}).addTo(m))
+ const coords=islandSpots.map(s=>s[3])
+ const overview=()=>m.fitBounds(L.latLngBounds(coords),{padding:[36,40],animate:false})
+ overview()
+ for(const key of ['ER-SO','SO-OR'])L.polyline(roads[key][2],{weight:4,color:'#13695b',interactive:false}).addTo(m)
+ const gmap=i=>'https://www.google.com/maps/search/?api=1&query='+coords[i].join(',')
+ const list=$('#islandList')
+ list.innerHTML=islandSpots.map(([name,area,time,pos,desc],i)=>(i===5?'<h3>Утром · выберите один подъём</h3>':'')+'<div class="stop"><button type="button"><b>'+(i+1)+'</b><span>'+name+'<small>'+area+' · '+time+'</small></span></button><p>'+desc+'</p>'+link(i<5?'Место в Google Maps':'Старт тропы в Google Maps',gmap(i))+'</div>').join('')
+ const buttons=list.querySelectorAll('button')
+ const markers=islandSpots.map(([name,,time,pos],i)=>L.marker(pos,{title:name,alt:name,icon:L.divIcon({className:'isPin',html:String(i+1),iconSize:[26,26]})}).addTo(m).on('click',()=>select(i)))
+ function select(i){
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  markers.forEach((p,j)=>p.getElement().classList.toggle('chosen',i===j))
+  if(i<0){overview();$('#spotInfo').textContent='Выберите номер на карте или название остановки.';return}
+  const [name,,time,pos,desc]=islandSpots[i]
+  m.setView(pos,13,{animate:false})
+  $('#spotInfo').innerHTML='<b>'+name+' · '+time+'</b><p>'+desc+'</p>'+link('Google Maps',gmap(i))
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{select(i);if(matchMedia('(max-width:940px)').matches)$('#islandMap').scrollIntoView({block:'start'})})
+ $('#fullIsles').onclick=()=>select(-1)
+ select(-1)
 }
