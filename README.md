@@ -1,8 +1,8 @@
-# Norway roar trip 2.0
+# Севернее
 
-Stavanger → Ålesund: 12 road-trip stages + arrival and departure.
+[Стартовая страница](https://houze2311.github.io/NorwayRoadTrip/)
 
-Live site: https://houze2311.github.io/NorwayRoadTrip/
+- [Фьорды Норвегии](https://houze2311.github.io/NorwayRoadTrip/norway/) — Ставангер — Олесунн, 14 дней.
+- [Сарек и Люнген](https://houze2311.github.io/NorwayRoadTrip/lapland/) — кольцо по трём странам, 10–12 дней без перелётов.
 
-Static Next.js export. Remote photo URLs and source credits are included in the site.
-Previous presentation is retained in Git history.
+GitHub Pages serves the root of main with .nojekyll. Norway uses the existing Next.js export with assets at /NorwayRoadTrip/_next/. Lapland is static HTML/CSS/JS with Leaflet. Photos are loaded from their original hosts. Credits are listed in each guide.
