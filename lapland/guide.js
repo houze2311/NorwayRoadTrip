@@ -45,22 +45,7 @@ const resources={
  'Прогноз погоды':[['Швеция · SMHI','https://www.smhi.se/'],['Норвегия · Yr','https://www.yr.no/'],['Финляндия · FMI','https://en.ilmatieteenlaitos.fi/']]
 }
 function link(text,url){return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+text+'</a>'}
-const officialPhotos={
-  "sarek": "https://www.sverigesnationalparker.se/cdn-cgi/image/width=1200,quality=70,fit=cover,format=auto,height=630/536653/globalassets/sarek/bilder/1920x1080/sarek-sca4096-peter-westrup-johner-p3-1920x1080px.jpg",
-  "aktse": "https://stfturist-lajka.imgix.net/v1/image/citybreak/8087225?w=732&h=586&fit=crop&crop=faces,focalpoint&auto=format&dpr=2",
-  "lake": "https://www.visit-lyngenfjord.com/sites/cb_visitlyngenfjord/files/LyngenExperience%20-%20Bl%C3%A5isvatnet.jpg",
-  "cape": "https://www.visit-lyngenfjord.com/sites/cb_visitlyngenfjord/files/web_028%20Hiking%20Lyngstuva%20Lyngen%20%C2%A9Petr%20Pavl%C3%AD%C4%8Dek-Visit%20Lyngenfjord.jpg",
-  "stetind": "https://www.visitnarvik.com/sites/cb_visitnarvikweb/files/styles/slide_large/http/images.citybreak.com/4140739.jpeg.webp?itok=4SEz-kuf",
-  "lyngen": "https://www.visit-lyngenfjord.com/sites/cb_visitlyngenfjord/files/web_VisitLyngenfjord_FRIDAXIANG_95483011-3.jpg",
-  "hamaroy": "https://v.imgi.no/visitbodo-3271-93e69fa35bbf5bc283d0ea171452d3b5-1176x784/visitbodo_karolineoapettersen48.jpg",
-  "saana": "https://luontoon-fi-cms-production.druid.fi/sites/default/files/2026-03/Sana_Kilpisjarvi_kyla_HERO_MichaelBankare.jpg",
-  "jokk": "https://www.jokkmokk.se/media/yrwbt0wb/oversiktsbild-jokkmokk-sommar-1200x580px.webp",
-  "delta": "https://stfturist-lajka.imgix.net/v1/image/citybreak/8087226?w=950&h=600&fit=crop&crop=faces,focalpoint&auto=format&dpr=2",
-  "saltdal": "https://v.imgi.no/visitbodo-6177-2059106f3347cd344182cda95a22a134-1024x574/2022_05_saltdalselva-moter-lonsdalselva-og-junkerdalselva-foto-vilhelm-thilesen.jpg",
-  "narv2": "https://www.visitnarvik.com/sites/cb_visitnarvikweb/files/styles/desktop_1440/public/Sommer-Hero--MichaelUlriksen.jpg.webp?itok=in_ZqJ0W",
-  "arj": "https://arjeplog.se/wp-content/uploads/se/2024/11/galtisvy-aspect-ratio-1294-726.jpg"
-}
-const photoURL=k=>officialPhotos[k]
+const photoURL=k=>'photos/'+k+'.jpg'
 function showPhoto(k){
  const [title,country,credit,description]=locations[k]
  const dialog=document.querySelector('#viewer')
@@ -69,7 +54,7 @@ function showPhoto(k){
 }
 function card(k){
  const [title,country,credit]=locations[k]
- return '<div class="place"><button type="button" onclick="showPhoto(\''+k+'\')" aria-label="Увеличить · '+title+'"><img loading="lazy" src="'+photoURL(k)+'" alt="'+title+'"><span>'+country+'</span><b>'+title+'</b></button>'+link(credit,official[k])+'</div>'
+ return '<div class="place"><button type="button" onclick="showPhoto(\''+k+'\')" aria-label="Увеличить · '+title+'"><img decoding="async" src="'+photoURL(k)+'" alt="'+title+'"><span>'+country+'</span><b>'+title+'</b></button>'+link(credit,official[k])+'</div>'
 }
 function setupGuide(){
  resources['Аэропорты']=Object.entries(airLinks).map(([id,url])=>[id+' · '+airports[id][0],url])
