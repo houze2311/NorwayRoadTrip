@@ -9,9 +9,13 @@ document.addEventListener('click',e=>{
  if(e.target===dialog)dialog.close()
  if(!b)return
  if(b.dataset.day)location.hash='day'+b.dataset.day
- if(b.dataset.place){
-  $('#info').replaceChildren($('#p'+b.dataset.place).content.cloneNode(true))
-  dialog.showModal();dialog.scrollTop=0
+ if(b.dataset.place!==undefined)openAlbum(Number(b.dataset.place))
+ if(b.id==='jumpPhotos'){
+  e.preventDefault()
+  const grid=$('[data-view="dashboard"] .location-grid')
+  grid.scrollIntoView({behavior:'instant'})
+  window.scrollBy({top:-130,behavior:'instant'})
+  return
  }
  if(b.hash&&b.getAttribute('href').startsWith('#')){
   if(dialog.open)dialog.close()
@@ -94,3 +98,87 @@ for(const f of fields){
  f.oninput=()=>{total();try{localStorage.setItem(key,f.type==='checkbox'?f.checked:f.value)}catch{}}
 }
 total();render()
+
+let place=0, slide=0, timer=null, firstX, firstY
+const frame=$('#frame')
+function stopPlay(){
+ clearInterval(timer)
+ timer=null
+ $('#play').textContent='▶ Автопоказ'
+}
+function openAlbum(i,resume=false){
+ if(!resume)stopPlay()
+ place=i
+ const group=albums[place]
+ const lodging=i>=25
+ const content=$('#p'+place)
+ $('#info').replaceChildren()
+ if(content)$('#info').append(content.content.cloneNode(true))
+ $('#galleryTitle').textContent=galleryTitles[place]
+ $('#where').textContent=lodging?'НОЧЛЕГ · '+(place-24)+' / 4':'МЕСТО '+String(place+1).padStart(2,'0')+' / 25'
+ $('#strip').replaceChildren(...group.map(([src,alt],n)=>{
+  const button=document.createElement('button'), im=new Image()
+  im.src=src;im.alt=alt;button.append(im)
+  button.onclick=()=>{stopPlay();showSlide(n)}
+  return button
+ }))
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+ showSlide(0)
+}
+function showSlide(n){
+ const data=albums[place]
+ slide=(n+data.length)%data.length
+ const [src,caption,credit,ref,license]=data[slide]
+ frame.alt=caption;frame.src=src
+ $('#counter').textContent=(slide+1)+' / '+data.length
+ $('#caption').textContent=caption
+ const link=document.createElement('a')
+ link.href=ref;link.target='_blank';link.rel='noopener';link.textContent=credit+' ↗'
+ $('#byline').replaceChildren(link)
+ if(license){
+  const cc=link.cloneNode()
+  cc.href='https://creativecommons.org/licenses/'+license+'/'
+  cc.textContent='CC '+license.toUpperCase().replace('/',' ')
+  $('#byline').append(' · ',cc)
+ }
+ all('#strip button').forEach((el,k)=>el.setAttribute('aria-pressed',String(slide===k)))
+}
+function movePlace(step,auto=false){
+ const start=place<25?0:25,size=start?4:25
+ openAlbum(start+(place-start+step+size)%size,auto)
+}
+function stepSlide(delta,auto=false){
+ if(!auto)stopPlay()
+ if(slide+delta===albums[place].length)movePlace(1,auto)
+ else if(slide+delta<0){movePlace(-1);showSlide(-1)}
+ else showSlide(slide+delta)
+}
+$('#prev').onclick=()=>stepSlide(-1)
+$('#next').onclick=()=>stepSlide(1)
+$('#backPlace').onclick=()=>movePlace(-1)
+$('#advance').onclick=$('#nextPlace').onclick=()=>movePlace(1)
+$('#play').onclick=()=>{
+ if(timer)return stopPlay()
+ dialog.scrollTop=0
+ timer=setInterval(()=>stepSlide(1,true),5500)
+ $('#play').textContent='Ⅱ Пауза'
+}
+function toggleWide(){
+ const big=dialog.classList.toggle('cinema')
+ $('#wide').textContent=big?'Свернуть':'На весь экран'
+ dialog.scrollTop=0
+}
+$('#wide').onclick=frame.onclick=toggleWide
+dialog.onclose=()=>{stopPlay();if(dialog.classList.contains('cinema'))toggleWide()}
+dialog.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();stepSlide(e.key==='ArrowRight'?1:-1)
+ }
+})
+frame.addEventListener('touchstart',e=>{firstX=e.touches[0].clientX;firstY=e.touches[0].clientY},{passive:true})
+frame.addEventListener('touchend',e=>{
+ const dx=e.changedTouches[0].clientX-firstX
+ if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-firstY))stepSlide(dx<0?1:-1)
+},{passive:true})
+frame.onerror=()=>{$('#caption').textContent='Снимок временно недоступен. Выберите соседний кадр или откройте источник.'}
